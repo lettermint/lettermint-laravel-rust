@@ -1,0 +1,44 @@
+[package]
+name = "lettermint-laravel"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+authors = ["Lettermint <help@lettermint.co>"]
+license = "MIT"
+description = "Official Lettermint driver for Laravel for Rust: send email, use the Lettermint API and receive verified webhooks."
+homepage = "https://lettermint.co"
+repository = "https://github.com/lettermint/lettermint-laravel-rust"
+documentation = "https://docs.rs/lettermint-laravel"
+readme = "README.md"
+keywords = ["lettermint", "laravel", "email", "mail", "webhooks"]
+categories = ["email", "web-programming"]
+include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE.md"]
+
+[lib]
+name = "lettermint_laravel"
+
+[dependencies]
+# Renamed to `laravel`, as the framework's macros expect. A caret requirement, not an exact
+# pin, so the crate builds with every 0.1 release an application uses.
+laravel = { package = "laravel-rust", version = "0.1.2", default-features = false }
+async-trait = "0.1"
+lettermint = "2.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+hex = "0.4"
+hmac = "0.13"
+sha2 = "0.11"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tracing = "0.1"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
