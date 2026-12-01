@@ -69,7 +69,28 @@ jobs:
         id: auth
         uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1
 
+      # A version that is already on crates.io, such as one published by hand or by an
+      # earlier run of this release, is not uploaded again, so the changelog and Discord
+      # jobs still run.
+      - name: Check whether the version is published
+        id: published
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${RELEASE_TAG#v}"
+          status="$(curl -sS -o /dev/null -w '%{http_code}' \
+            -A 'lettermint-laravel-rust release (https://github.com/lettermint/lettermint-laravel-rust)' \
+            "https://crates.io/api/v1/crates/lettermint-laravel/${version}")"
+          case "$status" in
+            200) echo "lettermint-laravel ${version} is already on crates.io; skipping the upload."
+                 echo "exists=true" >> "$GITHUB_OUTPUT" ;;
+            404) echo "exists=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "crates.io answered HTTP ${status}." >&2; exit 1 ;;
+          esac
+
       - name: Publish to crates.io
+        if: steps.published.outputs.exists != 'true'
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         run: cargo publish --locked --allow-dirty
