@@ -2060,9 +2060,9 @@ checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
 name = "lettermint"
-version = "2.3.0"
+version = "2.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b977a1123b26231d043c66f1668e07c2cc9dcea07c448c8fa9e718538397c62a"
+checksum = "7c5027977f9991c2a6069f1addbc5aa629ab7657b206e0a7d844a8b955199e84"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
