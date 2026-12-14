@@ -10,7 +10,7 @@ Send email from [Laravel for Rust](https://docs.rs/laravel-rust) through [Letter
 ## Requirements
 
 - Rust 1.99 or later
-- Laravel for Rust (`laravel-rust`) 0.1.2 or later
+- Laravel for Rust (`laravel-rust`) 0.3
 
 ## Installation
 
